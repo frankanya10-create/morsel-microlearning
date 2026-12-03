@@ -1,0 +1,183 @@
+<!--
+DIRECTION CONTRACT — MORSEL
+THESIS: One five-minute lesson is a complete observation loop: notice one useful idea, see it work, retrieve it, then revisit it.
+OWN-WORLD: A night observatory desk translated into a practical learning instrument: deep indigo, warm paper, signal-lime marks, coral only for a human moment; measured orbital paths and clear, literal labels.
+STORY: The learner arrives with limited time, chooses one small idea, follows a four-step learning loop, and leaves knowing what to revisit next.
+FIRST VIEWPORT: A quiet left navigation rail frames an asymmetrical dashboard. The featured lesson takes the largest area and shows its four orbit stations at once. A compact focus timer and sample progress sit beside it; course paths and due reviews begin below.
+FORM: Orbit Observatory, grounded direction candidate 5 of 7; seed key a760f8f3. An Awwwards education reference informed the use of meaningful progression; this product's visual system, lesson copy, and interactions are original.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171a2b" />
+    <meta name="description" content="MORSEL turns small pockets of time into focused, satisfying learning loops." />
+    <title>MORSEL — one good idea at a time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lesson-bank.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#viewRoot">Skip to your learning space</a>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#today" data-action="navigate" data-page="today" aria-label="MORSEL home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img">
+              <circle cx="22" cy="22" r="4.5" fill="currentColor" />
+              <ellipse cx="22" cy="22" rx="17" ry="7.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-32 22 22)" />
+              <circle cx="35.8" cy="13.7" r="2.6" fill="var(--signal)" />
+              <circle cx="8.4" cy="28" r="1.8" fill="var(--coral)" />
+            </svg>
+          </span>
+          <span class="brand-word">morsel<span class="brand-period">.</span><small>five minutes. one good thing.</small></span>
+        </a>
+
+        <div class="sidebar-label">Your space</div>
+        <nav class="primary-nav" aria-label="Learning sections">
+          <button class="nav-link is-active" data-action="navigate" data-page="today" aria-current="page">
+            <span class="nav-icon" data-icon="spark"></span><span>Today</span><span class="nav-dot"></span>
+          </button>
+          <button class="nav-link" data-action="navigate" data-page="explore">
+            <span class="nav-icon" data-icon="compass"></span><span>Explore</span>
+          </button>
+          <button class="nav-link" data-action="navigate" data-page="courses">
+            <span class="nav-icon" data-icon="layers"></span><span>My learning</span>
+            <span class="nav-count" id="navCourseCount">03</span>
+          </button>
+          <button class="nav-link" data-action="navigate" data-page="review">
+            <span class="nav-icon" data-icon="repeat"></span><span>Review deck</span>
+            <span class="nav-count nav-count--warm" id="reviewCount">04</span>
+          </button>
+          <button class="nav-link" data-action="navigate" data-page="plan">
+            <span class="nav-icon" data-icon="route"></span><span>My plan</span>
+          </button>
+          <button class="nav-link" data-action="navigate" data-page="progress">
+            <span class="nav-icon" data-icon="chart"></span><span>Progress</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-ritual">
+          <div class="ritual-orbit" aria-hidden="true">
+            <span></span><span></span><span></span><i></i>
+          </div>
+          <div class="ritual-caption">
+            <span class="tiny-label">A small reminder</span>
+            <p>Curiosity fits<br />inside a moment.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="nav-link nav-link--quiet" data-action="open-notes">
+            <span class="nav-icon" data-icon="note"></span><span>Saved notes</span>
+          </button>
+          <button class="profile-row" data-action="open-settings" aria-label="Open your preferences">
+            <span class="avatar">M</span>
+            <span class="profile-copy"><b>Curious mind</b><small>Local learner</small></span>
+            <span class="profile-menu" data-icon="more"></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-shell" id="mainContent">
+        <header class="topbar">
+          <div class="topbar-context">
+            <span class="breadcrumb-mark" aria-hidden="true">✳</span>
+            <span id="sectionLabel">YOUR DAILY OBSERVATION</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button search-launch" data-action="open-search" aria-label="Search lessons and courses">
+              <span data-icon="search"></span><kbd>/</kbd>
+            </button>
+            <button class="icon-button" data-action="toggle-theme" aria-label="Switch color theme" title="Switch color theme">
+              <span data-icon="moon" id="themeIcon"></span>
+            </button>
+            <button class="icon-button notification-launch" data-action="open-notifications" aria-label="Open your reminders">
+              <span data-icon="bell"></span><i class="notification-pip"></i>
+            </button>
+            <button class="top-avatar" data-action="open-settings" aria-label="Open learner preferences">M</button>
+          </div>
+        </header>
+        <div class="view-root" id="viewRoot" tabindex="-1"></div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-link is-active" data-action="navigate" data-page="today" aria-label="Today"><span data-icon="spark"></span><small>Today</small></button>
+      <button class="mobile-nav-link" data-action="navigate" data-page="explore" aria-label="Explore"><span data-icon="compass"></span><small>Explore</small></button>
+      <button class="mobile-nav-link" data-action="navigate" data-page="courses" aria-label="My learning"><span data-icon="layers"></span><small>Learn</small></button>
+      <button class="mobile-nav-link" data-action="navigate" data-page="review" aria-label="Review deck"><span data-icon="repeat"></span><small>Review</small></button>
+      <button class="mobile-nav-link" data-action="navigate" data-page="progress" aria-label="Progress"><span data-icon="chart"></span><small>Progress</small></button>
+    </nav>
+
+    <dialog class="modal search-modal" id="searchDialog" aria-labelledby="searchTitle">
+      <div class="modal-topline"><span class="tiny-label">FIND A THREAD</span><button class="modal-close" data-action="close-dialog" aria-label="Close search">×</button></div>
+      <h2 id="searchTitle">What are you curious about?</h2>
+      <label class="search-field search-field--modal"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="Try “memory” or “creative thinking”" autocomplete="off" /><kbd>ESC</kbd></label>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+      <div class="modal-footnote">Search courses, lessons, and saved ideas. <span>Everything stays on this device.</span></div>
+    </dialog>
+
+    <dialog class="modal settings-modal" id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="modal-topline"><span class="tiny-label">YOUR LEARNING SPACE</span><button class="modal-close" data-action="close-dialog" aria-label="Close preferences">×</button></div>
+      <h2 id="settingsTitle">Set your own pace.</h2>
+      <p class="modal-intro">Small and steady is a perfectly good plan.</p>
+      <div class="setting-row">
+        <div><b>Daily learning goal</b><small>How many small sessions feel right?</small></div>
+        <div class="stepper-control"><button data-action="goal-down" aria-label="Decrease daily goal">−</button><output id="goalValue">2</output><button data-action="goal-up" aria-label="Increase daily goal">+</button></div>
+      </div>
+      <div class="setting-row">
+        <div><b>Default focus sprint</b><small>Choose the timer you see first.</small></div>
+        <select id="defaultSprint" aria-label="Default focus sprint">
+          <option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><b>Motion preference</b><small>Keep the orbit still when you want quiet.</small></div>
+        <label class="switch"><input id="quietMotion" type="checkbox" /><span aria-hidden="true"></span><i>Reduce motion</i></label>
+      </div>
+      <button class="button button--dark modal-save" data-action="save-settings"><span>Save my rhythm</span><span data-icon="arrow"></span></button>
+      <button class="text-button reset-button" data-action="reset-progress">Reset local sample progress</button>
+    </dialog>
+
+    <dialog class="modal notes-modal" id="notesDialog" aria-labelledby="notesTitle">
+      <div class="modal-topline"><span class="tiny-label">YOUR POCKET NOTEBOOK</span><button class="modal-close" data-action="close-dialog" aria-label="Close notes">×</button></div>
+      <h2 id="notesTitle">Ideas you tucked away.</h2>
+      <div id="notesList" class="notes-list"></div>
+    </dialog>
+
+    <dialog class="modal notifications-modal" id="notificationsDialog" aria-labelledby="notificationsTitle">
+      <div class="modal-topline"><span class="tiny-label">A GENTLE NUDGE</span><button class="modal-close" data-action="close-dialog" aria-label="Close reminders">×</button></div>
+      <h2 id="notificationsTitle">Your next small step.</h2>
+      <div class="reminder-card"><span class="reminder-icon" data-icon="repeat"></span><div><b id="reminderHeading">Four ideas are ready for a quick revisit.</b><p>It’s a little easier to remember something when you give it another look.</p></div></div>
+      <button class="button button--dark" data-action="navigate" data-page="review"><span>Open review deck</span><span data-icon="arrow"></span></button>
+      <p class="privacy-note">No push notifications are enabled. This reminder lives inside the app.</p>
+    </dialog>
+
+    <dialog class="modal plan-modal" id="planDialog" aria-labelledby="planTitle">
+      <div class="modal-topline"><span class="tiny-label">MAKE A SMALL PLAN</span><button class="modal-close" data-action="close-dialog" aria-label="Close plan builder">×</button></div>
+      <h2 id="planTitle">How much room do you have?</h2>
+      <p class="modal-intro">We’ll sketch a simple session from the sample course library.</p>
+      <fieldset class="choice-set"><legend>Time for today</legend>
+        <label><input type="radio" name="planTime" value="5" checked /><span>5 min</span></label>
+        <label><input type="radio" name="planTime" value="10" /><span>10 min</span></label>
+        <label><input type="radio" name="planTime" value="15" /><span>15 min</span></label>
+      </fieldset>
+      <label class="field-label" for="planMood">Your energy today</label>
+      <select id="planMood"><option value="steady">Steady and focused</option><option value="curious">Curious and open</option><option value="gentle">A gentle revisit</option></select>
+      <button class="button button--dark modal-save" data-action="create-plan"><span>Sketch my session</span><span data-icon="arrow"></span></button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
+
+

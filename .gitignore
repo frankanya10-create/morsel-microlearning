@@ -4,6 +4,7 @@ dist/
 build/
 .vercel/
 .impeccable/
+serve.mjs
 
 # Local configuration and editor files
 .env

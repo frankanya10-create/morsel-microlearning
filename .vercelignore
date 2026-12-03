@@ -1,0 +1,4 @@
+.git/
+.vercel/
+.impeccable/
+serve.mjs

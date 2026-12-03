@@ -4,6 +4,8 @@
 
 MORSEL is a calm microlearning experience for curious people with a few minutes to spare. Each short lesson focuses on one useful idea, connects it to a real example, then gives you a moment to recall it and choose a small next step.
 
+**Live site:** [morsel-microlearning.vercel.app](https://morsel-microlearning.vercel.app)
+
 ## What you can do
 
 - Pick up a short lesson across memory, focus, writing, science, design, habits, and everyday life.

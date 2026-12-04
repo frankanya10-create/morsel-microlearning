@@ -32,7 +32,7 @@ Open [http://localhost:8000](http://localhost:8000) in your browser. You can als
 
 ## Deploy on Vercel
 
-Import the repository in Vercel and keep the project settings on the defaults for a static site. There is no build command or output directory to configure; the site is served from the repository root. After the first deployment, replace the live-preview line above with the production URL.
+The production site is live at [morsel-microlearning.vercel.app](https://morsel-microlearning.vercel.app). This repository is connected to Vercel, so pushes to `main` deploy the static site from the repository root. No build command or custom output directory is required.
 
 ## Project files
 
